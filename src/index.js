@@ -14,10 +14,11 @@ app.use("/", routes);
 // Global error handler (NO CRASHES)
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(500).json({
+  const statusCode = err.status || err.statusCode || 500;
+  res.status(statusCode).json({
     is_success: false,
     official_email: process.env.OFFICIAL_EMAIL,
-    error: "Internal server error",
+    error: err.message || "Internal server error"
   });
 });
 

@@ -37,13 +37,21 @@ router.post("/bfhl", async (req, res) => {
     switch (key) {
       case "fibonacci":
         if (!Number.isInteger(value))
-          return res.status(400).json({ is_success: false, official_email: EMAIL });
+          return res.status(400).json({ 
+            is_success: false, 
+            official_email: EMAIL,
+            error: "Invalid input: fibonacci requires an integer"
+          });
         data = fibonacci(value);
         break;
 
       case "prime":
         if (!Array.isArray(value))
-          return res.status(400).json({ is_success: false, official_email: EMAIL });
+          return res.status(400).json({ 
+            is_success: false, 
+            official_email: EMAIL,
+            error: "Invalid input: prime requires an array"
+          });
         data = primes(value);
         break;
 
@@ -62,7 +70,8 @@ router.post("/bfhl", async (req, res) => {
       default:
         return res.status(400).json({
           is_success: false,
-          official_email: EMAIL
+          official_email: EMAIL,
+          error: "Invalid key: must be one of fibonacci, prime, lcm, hcf, or AI"
         });
     }
 
@@ -73,9 +82,11 @@ router.post("/bfhl", async (req, res) => {
     });
 
   } catch (e) {
+    console.error(e);
     res.status(500).json({
       is_success: false,
-      official_email: EMAIL
+      official_email: EMAIL,
+      error: "Internal server error"
     });
   }
 });
